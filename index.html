@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit Deploy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --k1: #07060d;
+            --k2: #f4f1ff;
+            --k3: #8b87a6;
+            --k4: #7c5cff;
+            --k5: #00e0c6;
+            --k6: #ff4fa3
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--k1);
+            color: var(--k2);
+            font-family: Inter, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh
+        }
+
+        .zq9 {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden
+        }
+
+        .zq9 span {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .55;
+            animation: vt3 18s ease-in-out infinite alternate
+        }
+
+        .zq9 span:nth-child(1) {
+            width: 520px;
+            height: 520px;
+            background: var(--k4);
+            top: -140px;
+            left: -120px
+        }
+
+        .zq9 span:nth-child(2) {
+            width: 460px;
+            height: 460px;
+            background: var(--k5);
+            bottom: -160px;
+            right: -100px;
+            animation-delay: -6s;
+            opacity: .35
+        }
+
+        .zq9 span:nth-child(3) {
+            width: 360px;
+            height: 360px;
+            background: var(--k6);
+            top: 40%;
+            left: 55%;
+            animation-delay: -12s;
+            opacity: .3
+        }
+
+        @keyframes vt3 {
+            0% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            50% {
+                transform: translate(80px, 60px) scale(1.15)
+            }
+
+            100% {
+                transform: translate(-60px, 30px) scale(.9)
+            }
+        }
+
+        .mx4 {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%)
+        }
+
+        .pl0 {
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        .rd8 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 26px 0
+        }
+
+        .gk2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .gk2 i {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: conic-gradient(from 180deg, var(--k4), var(--k5), var(--k6), var(--k4));
+            animation: ho1 6s linear infinite
+        }
+
+        @keyframes ho1 {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .wb5 {
+            display: flex;
+            gap: 30px;
+            list-style: none
+        }
+
+        .wb5 a {
+            color: var(--k3);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color .25s
+        }
+
+        .wb5 a:hover {
+            color: var(--k2)
+        }
+
+        .fj6 {
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .15);
+            background: rgba(255, 255, 255, .04);
+            color: var(--k2);
+            font-size: 14px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: all .3s
+        }
+
+        .fj6:hover {
+            background: var(--k2);
+            color: var(--k1)
+        }
+
+        .ty7 {
+            text-align: center;
+            padding: 110px 0 80px
+        }
+
+        .ub3 {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 16px 7px 8px;
+            border-radius: 999px;
+            background: rgba(124, 92, 255, .12);
+            border: 1px solid rgba(124, 92, 255, .35);
+            font-size: 13px;
+            color: #cfc4ff;
+            margin-bottom: 34px
+        }
+
+        .ub3 b {
+            background: var(--k4);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 12px
+        }
+
+        .ub3 em {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--k5);
+            box-shadow: 0 0 0 0 var(--k5);
+            animation: xs2 2s infinite;
+            font-style: normal
+        }
+
+        @keyframes xs2 {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 224, 198, .7)
+            }
+
+            70% {
+                box-shadow: 0 0 0 12px rgba(0, 224, 198, 0)
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 224, 198, 0)
+            }
+        }
+
+        .hn1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(44px, 8vw, 96px);
+            line-height: 1;
+            letter-spacing: -.04em;
+            font-weight: 700;
+            max-width: 900px;
+            margin: 0 auto
+        }
+
+        .hn1 span {
+            background: linear-gradient(100deg, var(--k4), var(--k5) 45%, var(--k6) 90%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: qa5 6s linear infinite
+        }
+
+        @keyframes qa5 {
+            to {
+                background-position: 200% center
+            }
+        }
+
+        .lo2 {
+            color: var(--k3);
+            font-size: clamp(16px, 2vw, 19px);
+            line-height: 1.65;
+            max-width: 600px;
+            margin: 28px auto 44px
+        }
+
+        .bv9 {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .cn4 {
+            padding: 16px 30px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: transform .25s, box-shadow .25s
+        }
+
+        .cn4:hover {
+            transform: translateY(-3px)
+        }
+
+        .ey8 {
+            background: linear-gradient(135deg, var(--k4), #a185ff);
+            color: #fff;
+            box-shadow: 0 12px 40px -10px rgba(124, 92, 255, .8)
+        }
+
+        .ey8:hover {
+            box-shadow: 0 20px 50px -10px rgba(124, 92, 255, 1)
+        }
+
+        .dk3 {
+            background: rgba(255, 255, 255, .05);
+            color: var(--k2);
+            border: 1px solid rgba(255, 255, 255, .12)
+        }
+
+        .sw6 {
+            margin: 90px auto 0;
+            max-width: 860px;
+            border-radius: 20px;
+            padding: 1px;
+            background: linear-gradient(140deg, rgba(124, 92, 255, .6), rgba(255, 255, 255, .06) 40%, rgba(0, 224, 198, .5));
+            box-shadow: 0 40px 120px -30px rgba(124, 92, 255, .5)
+        }
+
+        .iu0 {
+            background: rgba(12, 10, 22, .92);
+            border-radius: 19px;
+            overflow: hidden;
+            text-align: left
+        }
+
+        .ox5 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        .ox5 s {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f57
+        }
+
+        .ox5 s:nth-child(2) {
+            background: #febc2e
+        }
+
+        .ox5 s:nth-child(3) {
+            background: #28c840
+        }
+
+        .ox5 p {
+            margin-left: 12px;
+            color: var(--k3);
+            font-size: 13px;
+            font-family: monospace
+        }
+
+        .ja1 {
+            padding: 26px 28px;
+            font-family: 'SFMono-Regular', Menlo, monospace;
+            font-size: 14px;
+            line-height: 2
+        }
+
+        .ja1 div {
+            opacity: 0;
+            transform: translateX(-10px);
+            animation: pk7 .5s forwards
+        }
+
+        .ja1 div:nth-child(1) {
+            animation-delay: .3s
+        }
+
+        .ja1 div:nth-child(2) {
+            animation-delay: 1s
+        }
+
+        .ja1 div:nth-child(3) {
+            animation-delay: 1.7s
+        }
+
+        .ja1 div:nth-child(4) {
+            animation-delay: 2.4s
+        }
+
+        .ja1 div:nth-child(5) {
+            animation-delay: 3.1s
+        }
+
+        .ja1 div:nth-child(6) {
+            animation-delay: 3.8s
+        }
+
+        @keyframes pk7 {
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .ja1 u {
+            text-decoration: none;
+            color: var(--k5)
+        }
+
+        .ja1 q {
+            color: var(--k3)
+        }
+
+        .ja1 q::before,
+        .ja1 q::after {
+            content: none
+        }
+
+        .ja1 mark {
+            background: none;
+            color: var(--k6)
+        }
+
+        .ja1 strong {
+            color: #28c840
+        }
+
+        .yf2 {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+            flex-wrap: wrap;
+            padding: 90px 0 40px
+        }
+
+        .yf2 div {
+            text-align: center
+        }
+
+        .yf2 h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 46px;
+            font-weight: 700;
+            background: linear-gradient(180deg, #fff, #8b87a6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .yf2 p {
+            color: var(--k3);
+            font-size: 14px;
+            margin-top: 6px
+        }
+
+        .nu8 {
+            padding: 80px 0
+        }
+
+        .nu8>h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 5vw, 52px);
+            letter-spacing: -.03em;
+            text-align: center;
+            margin-bottom: 56px
+        }
+
+        .ri4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px
+        }
+
+        .av6 {
+            position: relative;
+            padding: 34px 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .08);
+            overflow: hidden;
+            transition: transform .35s, border-color .35s
+        }
+
+        .av6::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(124, 92, 255, .22), transparent 45%);
+            opacity: 0;
+            transition: opacity .35s
+        }
+
+        .av6:hover {
+            transform: translateY(-6px);
+            border-color: rgba(124, 92, 255, .45)
+        }
+
+        .av6:hover::before {
+            opacity: 1
+        }
+
+        .av6 b {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            font-size: 24px;
+            margin-bottom: 22px;
+            background: linear-gradient(135deg, rgba(124, 92, 255, .3), rgba(0, 224, 198, .15));
+            border: 1px solid rgba(255, 255, 255, .1)
+        }
+
+        .av6 h4 {
+            position: relative;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            margin-bottom: 10px
+        }
+
+        .av6 p {
+            position: relative;
+            color: var(--k3);
+            line-height: 1.6;
+            font-size: 15px
+        }
+
+        .qe3 {
+            overflow: hidden;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            margin: 40px 0
+        }
+
+        .qe3 div {
+            display: flex;
+            gap: 60px;
+            width: max-content;
+            animation: lm9 26s linear infinite
+        }
+
+        .qe3 span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .18);
+            white-space: nowrap
+        }
+
+        .qe3 span:nth-child(odd) {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, .3)
+        }
+
+        @keyframes lm9 {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .tc5 {
+            margin: 60px 0 100px;
+            padding: 70px 40px;
+            border-radius: 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2a1b7a, #0b4e57)
+        }
+
+        .tc5::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: var(--k6);
+            filter: blur(120px);
+            opacity: .35;
+            top: -250px;
+            right: -150px
+        }
+
+        .tc5 h2 {
+            position: relative;
+            z-index: 1;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 5vw, 50px);
+            letter-spacing: -.03em;
+            margin-bottom: 16px
+        }
+
+        .tc5 p {
+            position: relative;
+            z-index: 1;
+            color: #d6d1f5;
+            margin-bottom: 34px;
+            font-size: 17px
+        }
+
+        .tc5 a {
+            position: relative;
+            z-index: 1
+        }
+
+        .wg7 {
+            background: #fff;
+            color: #111
+        }
+
+        .xp1 {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 30px 0 40px;
+            color: var(--k3);
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        @media(max-width:720px) {
+            .wb5 {
+                display: none
+            }
+
+            .ty7 {
+                padding: 70px 0 50px
+            }
+
+            .yf2 {
+                gap: 40px
+            }
+
+            .ja1 {
+                font-size: 12px;
+                padding: 20px 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="zq9"><span></span><span></span><span></span></div>
+    <div class="mx4"></div>
+    <div class="pl0">
+        <nav class="rd8">
+            <div class="gk2"><i></i>Orbit</div>
+            <ul class="wb5">
+                <li><a href="#hb2">Features</a></li>
+                <li><a href="#kd7">Pipeline</a></li>
+                <li><a href="#ge0">Launch</a></li>
+            </ul>
+            <a class="fj6" href="#ge0">Get started</a>
+        </nav>
+        <header class="ty7">
+            <div class="ub3"><b>v1.0</b>Live and deployed automatically<em></em></div>
+            <h1 class="hn1">Push code. <span>Ship it instantly.</span></h1>
+            <p class="lo2">Every commit flows through GitHub Actions and lands on Vercel in seconds. No buttons, no
+                waiting, no manual steps.</p>
+            <div class="bv9">
+                <a class="cn4 ey8" href="#kd7">See the pipeline</a>
+                <a class="cn4 dk3" href="#hb2">Explore features</a>
+            </div>
+            <div class="sw6" id="kd7">
+                <div class="iu0">
+                    <div class="ox5"><s></s><s></s><s></s>
+                        <p>github-actions / deploy.yml</p>
+                    </div>
+                    <div class="ja1">
+                        <div><u>$</u> git push origin main</div>
+                        <div><q>→</q> Workflow triggered on <mark>push</mark></div>
+                        <div><q>→</q> vercel pull --environment=production</div>
+                        <div><q>→</q> vercel build --prod</div>
+                        <div><q>→</q> vercel deploy --prebuilt --prod</div>
+                        <div><strong>✓ Deployed to production</strong></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="yf2">
+            <div>
+                <h3>0</h3>
+                <p>Manual steps</p>
+            </div>
+            <div>
+                <h3>&lt;60s</h3>
+                <p>Push to live</p>
+            </div>
+            <div>
+                <h3>100%</h3>
+                <p>Automated</p>
+            </div>
+        </section>
+        <div class="qe3">
+            <div>
+                <span>GitHub</span><span>Actions</span><span>Vercel</span><span>CI/CD</span><span>Build</span><span>Deploy</span><span>GitHub</span><span>Actions</span><span>Vercel</span><span>CI/CD</span><span>Build</span><span>Deploy</span>
+            </div>
+        </div>
+        <section class="nu8" id="hb2">
+            <h2>Built for speed</h2>
+            <div class="ri4">
+                <div class="av6"><b>⚡</b>
+                    <h4>Instant triggers</h4>
+                    <p>Every push to the repository starts the pipeline on its own, the moment it lands.</p>
+                </div>
+                <div class="av6"><b>🔐</b>
+                    <h4>Secure secrets</h4>
+                    <p>Tokens and project IDs live in GitHub secrets, never in the code.</p>
+                </div>
+                <div class="av6"><b>🚀</b>
+                    <h4>Global edge</h4>
+                    <p>Vercel serves the site from the edge, fast for every visitor everywhere.</p>
+                </div>
+            </div>
+        </section>
+        <section class="tc5" id="ge0">
+            <h2>Your next push goes live.</h2>
+            <p>Change a line, commit, push. Watch it appear here.</p>
+            <a class="cn4 wg7" href="#kd7">Start deploying</a>
+        </section>
+        <footer class="xp1">
+            <span>© 2026 Orbit Deploy</span>
+            <span>Powered by GitHub Actions + Vercel</span>
+        </footer>
+    </div>
+    <script>
+        document.querySelectorAll('.av6').forEach(function (e) {e.addEventListener('mousemove', function (v) {var r = e.getBoundingClientRect(); e.style.setProperty('--mx', v.clientX - r.left + 'px'); e.style.setProperty('--my', v.clientY - r.top + 'px')})})
+    </script>
+</body>
+
+</html>
