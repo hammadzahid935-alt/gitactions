@@ -11,6 +11,8 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,4 +21,64 @@ jobs:
       - run: npm install --global vercel@latest
       - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
       - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-      - run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          echo "Deployed to $url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+  load-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      JMETER_VERSION: "5.6.3"
+      # Site to test: the LOAD_TEST_URL repo variable if set (e.g. your production
+      # domain), otherwise the URL the deploy step printed.
+      TARGET_URL: ${{ vars.LOAD_TEST_URL || needs.deploy.outputs.url }}
+      # Limits: the run fails if either is exceeded.
+      MAX_AVG_MS: "500"
+      MAX_ERROR_PCT: "1"
+      # Load shape.
+      THREADS: "10"
+      RAMPUP: "10"
+      DURATION: "60"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Cache JMeter
+        id: cache-jmeter
+        uses: actions/cache@v4
+        with:
+          path: apache-jmeter-${{ env.JMETER_VERSION }}
+          key: jmeter-${{ env.JMETER_VERSION }}
+      - name: Install JMeter
+        if: steps.cache-jmeter.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz" | tar xz
+      - name: Run load test
+        run: |
+          proto="${TARGET_URL%%://*}"
+          rest="${TARGET_URL#*://}"
+          host="${rest%%/*}"
+          path="/${rest#"$host"}"; path="${path#//}"; path="/${path#/}"
+          port=443; [ "$proto" = "http" ] && port=80
+          echo "Testing $proto://$host$path with $THREADS users for ${DURATION}s"
+          "apache-jmeter-${JMETER_VERSION}/bin/jmeter" -n \
+            -t loadtest/homepage.jmx \
+            -Jprotocol="$proto" -Jhost="$host" -Jport="$port" -Jpath="$path" \
+            -Jthreads="$THREADS" -Jrampup="$RAMPUP" -Jduration="$DURATION" \
+            -Jjmeter.save.saveservice.output_format=csv \
+            -l results.jtl -e -o report
+      - name: Check limits
+        run: python3 loadtest/check_thresholds.py results.jtl "$MAX_AVG_MS" "$MAX_ERROR_PCT"
+      - name: Upload JMeter report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmeter-report
+          path: |
+            report/
+            results.jtl
