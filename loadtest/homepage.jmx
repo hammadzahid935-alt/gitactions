@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Load test for the deployed site.
-  Settings come from -J properties on the command line (defaults in brackets):
-    protocol [https], host (required), port [443], path [/],
-    threads [10], rampup [10] seconds, duration [60] seconds
--->
+
 <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
   <hashTree>
     <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Site load test">
